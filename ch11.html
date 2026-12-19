@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-face="song">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta id="themeColor" name="theme-color" content="#e3f1df">
+<title>第十一章 反查 · 决战燕京城</title>
+<link rel="stylesheet" href="assets/style.css?v=2">
+<script>
+/* 尽早应用偏好，避免闪烁；与锈墟站共用同一组本地设置 */
+(function(){try{
+  var t=localStorage.getItem('xiuxu-theme');
+  if(t!=='dark'&&t!=='light')t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  document.documentElement.setAttribute('data-theme',t);
+  var v=parseInt(localStorage.getItem('xiuxu-font-size'),10);
+  if(v>=15&&v<=24)document.documentElement.style.setProperty('--reading-size',v+'px');
+  var f=localStorage.getItem('yj-face');
+  if(f==='hei'||f==='kai'||f==='song')document.documentElement.setAttribute('data-face',f);
+}catch(e){}})();
+</script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="topbar"><div class="inner">
+  <a class="bk" href="index.html">决战燕京城</a>
+  <div class="tools">
+    <a href="index.html" class="hide-sm">目录</a>
+    <a href="setting.html">设定集</a>
+    <button id="fontDec" class="font-btn small" type="button" title="减小字号">A−</button>
+    <button id="fontInc" class="font-btn large" type="button" title="增大字号">A+</button>
+    <button id="faceBtn" class="face-btn" type="button" title="切换字体">宋体</button>
+    <button id="themeToggle" class="theme-btn" type="button" title="切换深浅色"></button>
+  </div>
+</div></header>
+<div class="wrap">
+<div class="doc-head">
+  <h1>第十一章 反查</h1>
+  <div class="meta"><span class="tag">第 11 章</span><span>1174 字</span><span>都市悬疑 · 江湖武侠 · 盗墓</span></div>
+</div>
+<article class="article">
+<p>文件夹里只有一个日志文件，压缩包，二十兆。</p>
+<p>李不易解开，看到的第一样东西是时间。</p>
+<p>一天一条，从两年前开始，一直到十二月十五日。</p>
+<p>每一条都很短：</p>
+<pre><code>[00:03:11] u=8821374  q=优  act=report_view  ip=110.87.x.x
+[00:03:11] u=8821655  q=优  act=report_view  ip=110.87.x.x
+</code></pre>
+<p>他往下翻。</p>
+<p>一页一页，全是零点零三分。</p>
+<p>全是“优”。</p>
+<p>一万三千多条。</p>
+<p>李不易坐在床沿，把笔记本放在膝盖上，一条一条往下拖。</p>
+<p>他想起自己写过的那个埋点，那张表，那个他起名叫“零点零三分活跃带”的图。</p>
+<p>他当时把它写进周报，当成一个用户行为亮点。</p>
+<p>老赵给他点了个赞。</p>
+<hr />
+<p>第二天早上八点，李不易在楼下的小卖部买了一张电话卡。</p>
+<p>新号，没实名，用现金。</p>
+<p>他不是为了躲谁。他只是需要一个新的身份去试探一个旧的地方。</p>
+<p>九点，他打开借来的旧电脑，接上手机热点。</p>
+<p>公司的测试环境还在。灰度服务器还在。他的账号还在。</p>
+<p>他先试了最简单的办法：直接访问后台。</p>
+<p>进不去。提示“账号无权限”。</p>
+<p>他换了条路。</p>
+<p>他没去动后端，他动的是自己熟得不能再熟的那一层——前端。</p>
+<p>慢病管理项目里，每张随访卡片都要请求一个接口：</p>
+<p><code>GET /api/v3/patient/report/{uid}</code></p>
+<p>这个接口返回一段 JSON，前端拿它渲染。前端只认三个字段：<code>score</code>、<code>level</code>、<code>note</code>。</p>
+<p>可陈默的日志里，每条记录都带着一个前端根本没用过的字段。</p>
+<p><code>q</code>。</p>
+<p>李不易打开浏览器的开发者工具，把请求发出去。</p>
+<p>返回的 JSON 里，果然有 <code>q</code>。</p>
+<p><code>"q": "优"</code></p>
+<p>他盯着那个字母看了一会儿。</p>
+<p>前端不用它，可它一直在返回。</p>
+<p>就像有人特意把它藏在输出里，等一个会看的人。</p>
+<p>他把请求改成 POST，加了一个自造的 header：</p>
+<p><code>X-Debug: 1</code></p>
+<p>返回值变了。</p>
+<p>多了一层嵌套：</p>
+<pre><code>{
+  &quot;report&quot;: {...},
+  &quot;upstream&quot;: {
+     &quot;vendor&quot;: &quot;qinshi&quot;,
+     &quot;endpoint&quot;: &quot;https://api.qinshi-med.cn/v2/collect&quot;,
+     &quot;status&quot;: &quot;accepted&quot;
+  }
+}
+</code></pre>
+<p><strong>qinshi</strong>。</p>
+<p>秦氏。</p>
+<p>李不易靠在椅背上，靠了很久。</p>
+<p>他不认识这个名字。但他在公司三年，年会的时候，周总每年都要提一句“我们的战略合作方”。他从来没记住那个名字。</p>
+<p>现在他记住了。</p>
+<p>他继续往下翻。</p>
+<p><code>/v2/collect</code> 返回的 body 里，有一个字段叫 <code>quota</code>。</p>
+<p>配额。</p>
+<p>每天能采集多少。</p>
+<p>这个月的配额是 214。</p>
+<p>已经用掉 187。</p>
+<p>他手抖了一下。</p>
+<p>他退回去，去看那个 <code>q</code> 字段是怎么算出来的。</p>
+<p>算法不在公司。公司在请求上游，上游返回一个字母。</p>
+<p>所以安澜只是一只手。它负责写 App，负责做量表，负责让病人每天点开那个页面，负责在凌晨零点零三分，把一个人的心率、睡眠、用药、情绪，一包一包送出去。</p>
+<p>送出去以后，就有人在那头给这个人的剩余价值打分。</p>
+<p>优、良、差、极优。</p>
+<p>李不易找到自己那台机器的权限页面，点开。</p>
+<p>他的账号：<code>liyiyi</code></p>
+<p>角色：<code>前端开发</code></p>
+<p>但权限那一栏，多了一行他没见过的：</p>
+<p><code>qimai:admin</code></p>
+<p>这个权限不是他申请的，也不是他这个角色该有的。</p>
+<p>后台记录显示，三个月前，有人给他提了权。</p>
+<p>操作人：<code>zhaopin</code>。</p>
+<p>老赵。</p>
+<p>IP 地址：<strong>东直门内大街 128 号，建工党校 C 座四层</strong>。</p>
+<p>时间：凌晨两点十四分。</p>
+<p>李不易看着那行地址，忽然想起老赵那个赞。</p>
+<p>凌晨两点十四分，一个产品经理，在读一个前端的提交，然后给这个前端开了最高权限。</p>
+<p>不是疏忽。</p>
+<p>是留痕。</p>
+<hr />
+<p>那天下午，他给小马哥打了个电话。</p>
+<p>“小马哥，帮我查个人。”</p>
+<p>“谁。”</p>
+<p>“老赵。他最近还在上班吗。”</p>
+<p>那头沉默了几秒。</p>
+<p>“小易。”小马哥说，“老赵上周四没来。”</p>
+<p>“没来？”</p>
+<p>“人事说他请假了。”小马哥压低声音，“但我昨天听前台说，他老婆来公司闹过。说他三天没回家了。”</p>
+<p>“报警了吗。”</p>
+<p>“报了。”小马哥说，“警察昨天晚上来过，问了一圈。问的都是同一件事。”</p>
+<p>“什么事。”</p>
+<p>“问谁知道 qimai 这个字段。”</p>
+<p>李不易站在小卖部门口，看着街上的车流。</p>
+<p>“你怎么回的。”</p>
+<p>“我说不知道。”小马哥说，“我说我们前端只管画页面。”</p>
+<p>“嗯。”</p>
+<p>“小易。”小马哥忽然说，“你是不是知道什么。”</p>
+<p>“我在查。”</p>
+<p>“查什么。”</p>
+<p>李不易抬头，看着东直门方向。</p>
+<p>“查我们到底写了什么东西。”</p>
+</article>
+<nav class="pager"><a id="prevLink" href="ch10.html">← 第十章 吃人</a><a id="nextLink" href="ch12.html">第十二章 优 →</a></nav>
+</div>
+<script src="assets/app.js?v=2"></script>
+</body>
+</html>
