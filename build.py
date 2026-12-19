@@ -54,7 +54,7 @@ HEAD = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta id="themeColor" name="theme-color" content="#e3f1df">
 <title>{title}</title>
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=2">
 <script>
 /* 尽早应用偏好，避免闪烁；与锈墟站共用同一组本地设置 */
 (function(){{try{{
@@ -84,7 +84,7 @@ HEAD = """<!DOCTYPE html>
 """
 
 TAIL = """
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=2"></script>
 </body>
 </html>
 """
