@@ -4,24 +4,25 @@
 */
 
 :root{
-  --paper:#f6f2e8;
-  --paper-2:#efe9db;
-  --ink:#211f1b;
-  --ink-soft:#6d675b;
-  --line:#dcd3c1;
-  --accent:#8c2f24;
-  --accent-2:#b25a41;
+  /* 浅色：护眼浅绿，与《锈墟》一致 */
+  --paper:#e3f1df;
+  --paper-2:#f3f9f0;
+  --ink:#26332a;
+  --ink-soft:#56655a;
+  --line:#c3d8c0;
+  --accent:#3f6b46;
+  --accent-2:#2f5538;
   --reading-size:18px;
   --face:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,"Songti TC",serif;
 }
 [data-theme="dark"]{
-  --paper:#15130f;
-  --paper-2:#1d1a15;
-  --ink:#d8d2c4;
-  --ink-soft:#8d867a;
-  --line:#2d2822;
-  --accent:#c9664f;
-  --accent-2:#a4503b;
+  --paper:#161a17;
+  --paper-2:#1e2420;
+  --ink:#ddd8cf;
+  --ink-soft:#9a948a;
+  --line:#2c312d;
+  --accent:#9fc7a4;
+  --accent-2:#7fae86;
 }
 [data-face="hei"]{--face:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;}
 [data-face="kai"]{--face:"Kaiti SC","KaiTi","Noto Serif SC",serif;}
@@ -40,7 +41,7 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 a{color:inherit;text-decoration:none;}
-::selection{background:rgba(140,47,36,.2);}
+::selection{background:rgba(63,107,70,.22);}
 
 /* 顶栏 */
 .topbar{

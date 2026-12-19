@@ -52,7 +52,7 @@ HEAD = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta id="themeColor" name="theme-color" content="#f6f2e8">
+<meta id="themeColor" name="theme-color" content="#e3f1df">
 <title>{title}</title>
 <link rel="stylesheet" href="assets/style.css">
 <script>

@@ -17,7 +17,7 @@
   function applyTheme(t) {
     HTML.setAttribute('data-theme', t);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', t === 'dark' ? '#15130f' : '#f6f2e8');
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#161a17' : '#e3f1df');
     var btn = document.getElementById('themeToggle');
     if (btn) {
       btn.textContent = t === 'dark' ? '☀' : '☾';
