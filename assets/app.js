@@ -1,6 +1,5 @@
 /* 决战燕京城 · 阅读器脚本
-   偏好键沿用锈墟站：xiuxu-theme / xiuxu-font-size
-   字体另存 yj-face（song | hei | kai）           */
+   偏好键沿用锈墟站：xiuxu-theme / xiuxu-font-size */
 
 (function () {
   var HTML = document.documentElement;
@@ -45,30 +44,10 @@
   }
   applySize(getSize());
 
-  /* ---------- 字体 ---------- */
-  var FACES = ['song', 'hei', 'kai'];
-  var FACE_NAME = { song: '宋体', hei: '黑体', kai: '楷体' };
-  function getFace() {
-    var f = null;
-    try { f = localStorage.getItem('yj-face'); } catch (e) {}
-    return FACES.indexOf(f) >= 0 ? f : 'song';
-  }
-  function applyFace(f) {
-    HTML.setAttribute('data-face', f);
-    var b = document.getElementById('faceBtn');
-    if (b) {
-      b.textContent = FACE_NAME[f];
-      b.title = '切换字体（当前：' + FACE_NAME[f] + '）';
-    }
-    try { localStorage.setItem('yj-face', f); } catch (e) {}
-  }
-  applyFace(getFace());
-
   /* ---------- 绑定 ---------- */
   document.addEventListener('DOMContentLoaded', function () {
     applyTheme(getTheme());
     applySize(getSize());
-    applyFace(getFace());
 
     var tg = document.getElementById('themeToggle');
     if (tg) tg.addEventListener('click', function () {
@@ -80,12 +59,6 @@
     var dec = document.getElementById('fontDec'), inc = document.getElementById('fontInc');
     if (dec) dec.addEventListener('click', function () { applySize(getSize() - 1); });
     if (inc) inc.addEventListener('click', function () { applySize(getSize() + 1); });
-
-    var fb = document.getElementById('faceBtn');
-    if (fb) fb.addEventListener('click', function () {
-      var i = (FACES.indexOf(getFace()) + 1) % FACES.length;
-      applyFace(FACES[i]);
-    });
 
     /* 阅读进度 */
     var bar = document.getElementById('progress');

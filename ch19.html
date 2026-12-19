@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-face="song">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -14,8 +14,6 @@
   document.documentElement.setAttribute('data-theme',t);
   var v=parseInt(localStorage.getItem('xiuxu-font-size'),10);
   if(v>=15&&v<=24)document.documentElement.style.setProperty('--reading-size',v+'px');
-  var f=localStorage.getItem('yj-face');
-  if(f==='hei'||f==='kai'||f==='song')document.documentElement.setAttribute('data-face',f);
 }catch(e){}})();
 </script>
 </head>
@@ -28,7 +26,6 @@
     <a href="setting.html" class="tool-btn">设定集</a>
     <button id="fontDec" class="font-btn small" type="button" aria-label="减小字号" title="减小字号">A−</button>
     <button id="fontInc" class="font-btn large" type="button" aria-label="增大字号" title="增大字号">A+</button>
-    <button id="faceBtn" class="face-btn" type="button" title="切换字体">宋体</button>
     <button id="themeToggle" class="theme-btn" type="button" aria-label="切换深色或浅色模式" title="切换深浅色"></button>
   </div>
 </div></header>
@@ -130,6 +127,6 @@
 </article>
 <nav class="pager"><a id="prevLink" href="ch18.html">← 第十八章 第四十一号</a><a id="nextLink" href="ch20.html">第二十章 极优 →</a></nav>
 </div>
-<script src="assets/app.js?v=2"></script>
+<script src="assets/app.js?v=3"></script>
 </body>
 </html>
