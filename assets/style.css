@@ -40,41 +40,6 @@ body{
 a{color:inherit;text-decoration:none;}
 ::selection{background:rgba(63,107,70,.22);}
 
-/* 顶栏 */
-.topbar{
-  position:sticky;top:0;z-index:9;
-  backdrop-filter:blur(12px);
-  background:color-mix(in srgb,var(--paper) 86%,transparent);
-  border-bottom:1px solid var(--line);
-}
-.topbar .inner{
-  max-width:44rem;margin:0 auto;padding:9px 20px;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  font-family:-apple-system,"PingFang SC",sans-serif;
-  font-size:14px;letter-spacing:.08em;
-}
-.topbar .bk{font-weight:700;color:var(--ink);letter-spacing:.22em;font-size:15px;}
-.topbar .bk:hover{color:var(--accent);}
-.tools{display:flex;align-items:center;gap:10px;font-size:13px;}
-.tools a{color:var(--ink-soft);}
-.tools a:hover{color:var(--accent);}
-.theme-btn,.font-btn,.tool-btn{
-  height:29px;padding:0 10px;border-radius:15px;cursor:pointer;
-  border:1px solid var(--line);background:transparent;color:var(--ink-soft);
-  font-size:13px;line-height:1;display:inline-flex;align-items:center;justify-content:center;
-  transition:.18s;font-family:inherit;white-space:nowrap;text-decoration:none;
-}
-.tools a.tool-btn{color:var(--ink-soft);}
-.tools a.tool-btn:hover{color:var(--accent);border-color:var(--accent);}
-.theme-btn{width:29px;padding:0;border-radius:50%;font-size:14px;}
-.theme-btn:hover,.font-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent);}
-.font-btn:disabled{opacity:.3;cursor:default;}
-.font-btn.small{font-size:12px;}
-.font-btn.large{font-size:15px;}
-
-/* 进度 */
-.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:20;transition:width .08s linear;}
-
 .wrap{max-width:44rem;margin:0 auto;padding:26px 20px 90px;}
 
 /* 标题区 */
@@ -126,16 +91,6 @@ a{color:inherit;text-decoration:none;}
 }
 .article pre code{background:none;padding:0;}
 
-/* 翻页 */
-.pager{
-  display:flex;justify-content:space-between;gap:12px;
-  margin-top:54px;padding-top:24px;border-top:1px solid var(--line);
-  font-family:-apple-system,"PingFang SC",sans-serif;font-size:13px;
-}
-.pager a{padding:9px 15px;border:1px solid var(--line);border-radius:8px;color:var(--ink-soft);transition:.2s;}
-.pager a:hover{color:var(--accent);border-color:var(--accent);}
-.pager .off{opacity:.3;pointer-events:none;}
-
 /* 首页 */
 .cover{padding:46px 0 14px;text-align:center;}
 .cover .kicker{
@@ -179,12 +134,6 @@ a{color:inherit;text-decoration:none;}
 }
 
 @media (max-width:640px){
-  .topbar .inner{padding:8px 10px;gap:4px;}
-  .topbar .bk{font-size:13px;letter-spacing:.04em;}
-  .tools{gap:4px;}
-  .theme-btn,.font-btn,.tool-btn{height:27px;padding:0 6px;font-size:12px;}
-  .theme-btn{width:27px;}
   .wrap{padding:20px 17px 80px;}
   .toc .d{display:none;}
-  .hide-sm{display:none;}
 }

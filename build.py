@@ -5,6 +5,7 @@
 用法： python3 build.py
 读取 content/*.md，输出到仓库根目录 html 页面。
 """
+import html as html_lib
 import os
 import re
 import markdown
@@ -54,49 +55,32 @@ HEAD = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta id="themeColor" name="theme-color" content="#e3f1df">
 <title>{title}</title>
-<link rel="stylesheet" href="assets/style.css?v=3">
-<script>
-/* 尽早应用偏好，避免闪烁；与锈墟站共用同一组本地设置 */
-(function(){{try{{
-  var t=localStorage.getItem('xiuxu-theme');
-  if(t!=='dark'&&t!=='light')t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-  document.documentElement.setAttribute('data-theme',t);
-  var v=parseInt(localStorage.getItem('xiuxu-font-size'),10);
-  if(v>=15&&v<=24)document.documentElement.style.setProperty('--reading-size',v+'px');
-}}catch(e){{}}}})();
-</script>
+<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="https://songdeveloper.github.io/shared/novel-reader.css?v=1">
+<script src="https://songdeveloper.github.io/shared/novel-reader.js?v=1" data-book="{book}" data-toc="index.html" data-setting="setting.html"{extra}></script>
 </head>
 <body>
-<div class="progress" id="progress"></div>
-<header class="topbar"><div class="inner">
-  <a class="bk" href="index.html">{book}</a>
-  <div class="tools">
-    <a href="index.html" class="tool-btn">目录</a>
-    <a href="setting.html" class="tool-btn">设定集</a>
-    <button id="fontDec" class="font-btn small" type="button" aria-label="减小字号" title="减小字号">A−</button>
-    <button id="fontInc" class="font-btn large" type="button" aria-label="增大字号" title="增大字号">A+</button>
-    <button id="themeToggle" class="theme-btn" type="button" aria-label="切换深色或浅色模式" title="切换深浅色"></button>
-  </div>
-</div></header>
 """
 
 TAIL = """
-<script src="assets/app.js?v=3"></script>
 </body>
 </html>
 """
 
 
 def chapter_page(no, meta, prev_meta, next_meta):
-    pager_prev = (
-        f'<a id="prevLink" href="{prev_meta["file"]}">← {prev_meta["short"]}</a>'
-        if prev_meta else '<span class="off">← 已是开篇</span>'
-    )
-    pager_next = (
-        f'<a id="nextLink" href="{next_meta["file"]}">{next_meta["short"]} →</a>'
-        if next_meta else '<span class="off">敬请期待 →</span>'
-    )
-    html = HEAD.format(title=f'{meta["title"]} · {BOOK}', book=BOOK)
+    parts = [f'data-chapter="{no}"']
+    if prev_meta:
+        parts.append(
+            f'data-prev="{html_lib.escape(prev_meta["file"], quote=True)}" '
+            f'data-prev-title="{html_lib.escape(prev_meta["short"], quote=True)}"'
+        )
+    if next_meta:
+        parts.append(
+            f'data-next="{html_lib.escape(next_meta["file"], quote=True)}" '
+            f'data-next-title="{html_lib.escape(next_meta["short"], quote=True)}"'
+        )
+    html = HEAD.format(title=f'{meta["title"]} · {BOOK}', book=BOOK, extra=' ' + ' '.join(parts))
     html += f"""<div class="wrap">
 <div class="doc-head">
   <h1>{meta["title"]}</h1>
@@ -105,14 +89,13 @@ def chapter_page(no, meta, prev_meta, next_meta):
 <article class="article">
 {meta["html"]}
 </article>
-<nav class="pager">{pager_prev}{pager_next}</nav>
 </div>"""
     html += TAIL
     return html
 
 
 def setting_page(meta):
-    html = HEAD.format(title=f'设定集 · {BOOK}', book=BOOK)
+    html = HEAD.format(title=f'设定集 · {BOOK}', book=BOOK, extra="")
     html += f"""<div class="wrap">
 <div class="doc-head">
   <h1>{meta["title"]}</h1>
@@ -121,7 +104,6 @@ def setting_page(meta):
 <article class="article">
 {meta["html"]}
 </article>
-<nav class="pager"><a href="index.html">← 返回目录</a><span class="off"></span></nav>
 </div>"""
     html += TAIL
     return html
@@ -176,7 +158,7 @@ def build():
         for c in chapters
     )
     latest = chapters[-1]["no"] if chapters else 0
-    html = HEAD.format(title=f'{BOOK} · 目录', book=BOOK)
+    html = HEAD.format(title=f'{BOOK} · 目录', book=BOOK, extra="")
     html += f"""<div class="wrap">
 <div class="cover">
   <div class="kicker">连载中</div>
