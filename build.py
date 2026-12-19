@@ -54,7 +54,7 @@ HEAD = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta id="themeColor" name="theme-color" content="#e3f1df">
 <title>{title}</title>
-<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="stylesheet" href="assets/style.css?v=3">
 <script>
 /* 尽早应用偏好，避免闪烁；与锈墟站共用同一组本地设置 */
 (function(){{try{{
@@ -73,12 +73,12 @@ HEAD = """<!DOCTYPE html>
 <header class="topbar"><div class="inner">
   <a class="bk" href="index.html">{book}</a>
   <div class="tools">
-    <a href="index.html" class="hide-sm">目录</a>
-    <a href="setting.html">设定集</a>
-    <button id="fontDec" class="font-btn small" type="button" title="减小字号">A−</button>
-    <button id="fontInc" class="font-btn large" type="button" title="增大字号">A+</button>
+    <a href="index.html" class="tool-btn">目录</a>
+    <a href="setting.html" class="tool-btn">设定集</a>
+    <button id="fontDec" class="font-btn small" type="button" aria-label="减小字号" title="减小字号">A−</button>
+    <button id="fontInc" class="font-btn large" type="button" aria-label="增大字号" title="增大字号">A+</button>
     <button id="faceBtn" class="face-btn" type="button" title="切换字体">宋体</button>
-    <button id="themeToggle" class="theme-btn" type="button" title="切换深浅色"></button>
+    <button id="themeToggle" class="theme-btn" type="button" aria-label="切换深色或浅色模式" title="切换深浅色"></button>
   </div>
 </div></header>
 """
