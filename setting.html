@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-face="song">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta id="themeColor" name="theme-color" content="#f6f2e8">
+<title>设定集 · 决战燕京城</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>
+/* 尽早应用偏好，避免闪烁；与锈墟站共用同一组本地设置 */
+(function(){try{
+  var t=localStorage.getItem('xiuxu-theme');
+  if(t!=='dark'&&t!=='light')t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  document.documentElement.setAttribute('data-theme',t);
+  var v=parseInt(localStorage.getItem('xiuxu-font-size'),10);
+  if(v>=15&&v<=24)document.documentElement.style.setProperty('--reading-size',v+'px');
+  var f=localStorage.getItem('yj-face');
+  if(f==='hei'||f==='kai'||f==='song')document.documentElement.setAttribute('data-face',f);
+}catch(e){}})();
+</script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="topbar"><div class="inner">
+  <a class="bk" href="index.html">决战燕京城</a>
+  <div class="tools">
+    <a href="index.html" class="hide-sm">目录</a>
+    <a href="setting.html">设定集</a>
+    <button id="fontDec" class="font-btn small" type="button" title="减小字号">A−</button>
+    <button id="fontInc" class="font-btn large" type="button" title="增大字号">A+</button>
+    <button id="faceBtn" class="face-btn" type="button" title="切换字体">宋体</button>
+    <button id="themeToggle" class="theme-btn" type="button" title="切换深浅色"></button>
+  </div>
+</div></header>
+<div class="wrap">
+<div class="doc-head">
+  <h1>《决战燕京城》设定集</h1>
+  <div class="meta"><span class="tag">设定集</span><span>2504 字</span><span>世界观 · 人物 · 分卷 · 伏笔</span></div>
+</div>
+<article class="article">
+<blockquote>
+<p>版本 v1.0 ｜ 最近更新 2026-12-19<br />
+类型：都市悬疑 · 江湖武侠 · 盗墓</p>
+</blockquote>
+<hr />
+<h2>零、一句话</h2>
+<p><strong>一个靠吸取别人悲伤修炼的前端程序员，气海被废之后才发现：整个北京城是建在一座大坟上的，而他那家做"医疗 App"的公司，正在给全城的人做气脉体检，一个一个地挑人。</strong></p>
+<p>这句话里已经装好了三种题材：程序员、公司、算法是都市悬疑；气海、功法、江湖是武侠；大坟与体检是盗墓。</p>
+<hr />
+<h2>一、世界观：三条定律</h2>
+<h3>定律一：气从死来</h3>
+<p>活人生不出气，只能借。地脉之气最盛处是帝王陵、万人坑、老坟地。所以真正的修炼资源不是秘籍，是坟。</p>
+<h3>定律二：借气要还</h3>
+<p>境界即债务。有我之境九重，欠九份；无我之境九重，欠十八份。还债的方式只有一个字：<strong>守</strong>。守井、守陵、守门。</p>
+<p>镇龙派守锁龙井、刘氏养虎骧卫，本质上都是还债，谈不上道义。</p>
+<h3>定律三：气可以买卖</h3>
+<p>有一条完整的黑市，壳子是地产——挖地基是取气，容积率是配额，拆迁是开坟，"回迁房沉降"是取多了。</p>
+<p><strong>燕京最大的盗墓现场，是它自己的工地。</strong></p>
+<h3>三个附带的硬设定</h3>
+<ul>
+<li><strong>城下有九条主脉</strong>。地铁是针，有些线为什么绕，因为不能扎穿。</li>
+<li><strong>城即大墓</strong>（卷四揭）：中轴线是墓道，故宫是享殿，景山是封土。</li>
+<li><strong>所有功法都有"吃法"</strong>。大悲赋吃悲，武穆擒拿吃杀，乾坤日月掌吃光，寒冰诀吃温度。<strong>吃法即代价，代价即黑化的入口。</strong></li>
+</ul>
+<hr />
+<h2>二、力量体系</h2>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>重</th>
+<th>本质</th>
+<th>数量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有我之境</td>
+<td>1–9</td>
+<td>以己身为炉，自造气</td>
+<td>江湖常态</td>
+</tr>
+<tr>
+<td>无我之境</td>
+<td>1–9</td>
+<td>以天地为炉，借气</td>
+<td>全国不超过二十人</td>
+</tr>
+<tr>
+<td>——</td>
+<td>十重</td>
+<td>传说</td>
+<td>姚广孝、岳飞一层</td>
+</tr>
+</tbody>
+</table>
+<p><strong>功法三档</strong>：形秀（炼形，常见）→ 骨秀（炼骨，世家传承）→ 神秀（炼神，江湖十部，每部一个吃法）。</p>
+<h3>李不易的《大悲赋》</h3>
+<table>
+<thead>
+<tr>
+<th>重</th>
+<th>名</th>
+<th>能做什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一</td>
+<td>听悲</td>
+<td>感知他人之气</td>
+</tr>
+<tr>
+<td>二</td>
+<td>承悲</td>
+<td>把别人的悲吸过来，替他扛</td>
+</tr>
+<tr>
+<td>三</td>
+<td>化悲</td>
+<td>把悲转成自己的气</td>
+</tr>
+</tbody>
+</table>
+<p>他停在第五重两年，不是天资不够——<strong>是他摸到了"化悲"的边，发现每渡一个人，自己就强一分。</strong></p>
+<p>于是他把自己封了。</p>
+<blockquote>
+<p>"有我之境不破，誓不回南"不是誓言，是封印。</p>
+</blockquote>
+<hr />
+<h2>三、五方势力</h2>
+<table>
+<thead>
+<tr>
+<th>势力</th>
+<th>代表人物</th>
+<th>手里有什么</th>
+<th>缺什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>镇龙派</strong></td>
+<td>老锁龙人、刘断江</td>
+<td>锁龙井（一条主脉的闸门）</td>
+<td>人，只剩两个</td>
+</tr>
+<tr>
+<td><strong>刘氏 + 虎骧卫</strong></td>
+<td>刘断江、刘老太爷</td>
+<td>三十六天干近卫、七十二地支远卫、钱、陵</td>
+<td>传承人只有一个</td>
+</tr>
+<tr>
+<td><strong>秦氏家族</strong></td>
+<td>秦婉婷、秦家家主</td>
+<td>气的地下市场、地产、医疗、殡葬</td>
+<td>合法性，需要一张"医学"的皮</td>
+</tr>
+<tr>
+<td><strong>封门人</strong></td>
+<td>袁铁山</td>
+<td>官方身份、判断"门开没开"的眼</td>
+<td>不敢解释自己在干什么</td>
+</tr>
+<tr>
+<td><strong>安澜医疗</strong></td>
+<td>周正清（老板）、老赵（产品）</td>
+<td>全城人的体征数据、算法、五十一个人</td>
+<td>下游，他们只是执行者</td>
+</tr>
+</tbody>
+</table>
+<p><strong>朝小刀</strong>是第六方，孤身一人，不属于任何一边，因此谁都要抢他。</p>
+<hr />
+<h2>四、人物卡</h2>
+<table>
+<thead>
+<tr>
+<th>人物</th>
+<th>表面</th>
+<th>境界 / 功法</th>
+<th>秘密</th>
+<th>终局</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>李不易</strong></td>
+<td>前端开发，老实，不上进</td>
+<td>五重 /《大悲赋》</td>
+<td>他一直在吃人；他是七皇子的容器</td>
+<td>不修气海，成为新的"守"</td>
+</tr>
+<tr>
+<td><strong>宋无极</strong></td>
+<td>屠夫，讲义气</td>
+<td>四重 / 武穆擒拿</td>
+<td>前女友那晚他做了什么</td>
+<td>为李不易屠村，被李不易挡住</td>
+</tr>
+<tr>
+<td><strong>高剑庭</strong></td>
+<td>培训讲师，孤傲</td>
+<td>四重 / 二十一路高家剑法</td>
+<td>他家是"守剑人"，铁剑在他家</td>
+<td>为救人而死，死得最锋利</td>
+</tr>
+<tr>
+<td><strong>刘断江</strong></td>
+<td>仗义，天才</td>
+<td>无我二重 / 寒冰诀 + 乾坤日月掌</td>
+<td>他的境界是靠情绪堆出来的</td>
+<td>全书最大反派，被李不易亲自废掉</td>
+</tr>
+<tr>
+<td><strong>漂泊浪子</strong></td>
+<td>读书人</td>
+<td>六重 / 持武穆帅印</td>
+<td>帅印认"承运"不认"人"</td>
+<td>唯一的第三方，最后倒向李不易</td>
+</tr>
+<tr>
+<td><strong>朝小刀</strong></td>
+<td>地痞，贪财</td>
+<td>无境界</td>
+<td>朱家血脉，气核的活钥匙</td>
+<td>自愿成为"核"</td>
+</tr>
+<tr>
+<td><strong>袁铁山</strong></td>
+<td>混混头子</td>
+<td>七重</td>
+<td>封门人，废李不易是在"封"</td>
+<td>死前说出"你是门"</td>
+</tr>
+<tr>
+<td><strong>老锁龙人</strong></td>
+<td>古怪老头</td>
+<td>无我之境</td>
+<td>知道一切，为什么不说</td>
+<td>死，且死得像个开关</td>
+</tr>
+<tr>
+<td><strong>秦婉婷</strong></td>
+<td>白月光</td>
+<td>三重</td>
+<td>当年是交易，不是被迫</td>
+<td>全书最狠的一句话由她说</td>
+</tr>
+<tr>
+<td><strong>筱雪</strong></td>
+<td>班主任，普通人</td>
+<td>无</td>
+<td>唯一的"读者之眼"</td>
+<td>知道一切后，选择开口</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话概括</strong>：三个人去救一个人，救着救着，两个变成了要关住他的人。</p>
+<hr />
+<h2>五、四卷结构</h2>
+<table>
+<thead>
+<tr>
+<th>卷</th>
+<th>章</th>
+<th>卷名</th>
+<th>主角状态</th>
+<th>主线任务</th>
+<th>卷末反转</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一</td>
+<td>1–30</td>
+<td><strong>选人</strong></td>
+<td>五重 → 气海废</td>
+<td>公司为什么被封、同事怎么死的</td>
+<td>公司是"选人"的下游；他被废不是失手，是封</td>
+</tr>
+<tr>
+<td>二</td>
+<td>31–65</td>
+<td><strong>取丹</strong></td>
+<td>废人</td>
+<td>下长陵，取固元丹</td>
+<td>固元丹不存在；气核是一个还醒着的意识</td>
+</tr>
+<tr>
+<td>三</td>
+<td>66–95</td>
+<td><strong>还债</strong></td>
+<td>废人 + 手持气核不吞</td>
+<td>谁在追杀他；刘断江开始布阵</td>
+<td>刘断江要的不是救他，是留住他</td>
+</tr>
+<tr>
+<td>四</td>
+<td>96–120</td>
+<td><strong>决战燕京城</strong></td>
+<td>废人</td>
+<td>中轴线上的门要开了</td>
+<td>他才是那扇门</td>
+</tr>
+</tbody>
+</table>
+<h3>每卷三个爆点（卡在 1/3、2/3、卷末）</h3>
+<ul>
+<li><strong>卷一</strong>：KTV 当众被废 → 五十一个人名单 → 警察打印出"气脉稳定度：优"</li>
+<li><strong>卷二</strong>：七皇子开口说话 → 气核取出来的那一刻楼开始沉 → 朝小刀自愿</li>
+<li><strong>卷三</strong>：宋无极屠村 → 高剑庭死 → 李不易用袁铁山的方式废了刘断江</li>
+<li><strong>卷四</strong>：故宫地下的门 → 铁剑是插在自己气海上的 → 回南家园站牌被拆</li>
+</ul>
+<hr />
+<h2>六、三大反转</h2>
+<p><strong>反转一（卷一末）</strong><br />
+公司不是倒闭，是<strong>封口</strong>。安澜医疗做的是"临终气脉评估"，算法筛人，秦家收人。李不易每天写的随访卡片，是筛子的网眼。</p>
+<p><strong>反转二（卷二末）</strong><br />
+固元丹从来不存在。七皇子墓里是一枚"气核"——姚广孝把活着的七皇子做成了容器，堵住天寿山那条脉的缺口。取出来能修好李不易，代价是一座陵里的意识，和京北一片地脉的塌陷。</p>
+<p><strong>反转三（卷三末）</strong><br />
+袁铁山不是仇人，是<strong>封门人</strong>。他一拳精准打在气海，是因为李不易体内已经积了六百年的悲——那口气属于七皇子。他那一拳是"封"，不是"废"。</p>
+<hr />
+<h2>七、黑化机制</h2>
+<p><strong>原则：黑化不是变坏，是把他的优点推到尽头。</strong></p>
+<h3>刘断江：爱 → 占有</h3>
+<p>两次破境都是"为别人"：为秦婉婷到十重，为李不易到无我二重。这不是修炼，是借贷——借天地的气，押上自己的情。老锁龙人那句"为情而动，不知是福是祸"，就是开关。</p>
+<p>拐点：他发现"救李不易"和"不伤别人"只能选一个。他选了李不易。</p>
+<p>从此守护变成囚禁——他会把整个魏窑村摆成一座供养李不易的阵。</p>
+<p>最狠的一句留给秦婉婷：<strong>"你不是爱他，你是不允许自己再失去一次。"</strong></p>
+<h3>宋无极：义 → 私刑</h3>
+<p>他解决问题的方式从来是"让人消失"。前女友那晚他到底做了什么，卷一不给答案——这是他的第一个污点。</p>
+<p>拐点：谁说"为了李不易可以牺牲普通人"，他就杀谁。他的黑化场面是屠村，而且他真心觉得自己天经地义。</p>
+<h3>两人是镜像</h3>
+<p><strong>一个为一个人杀一座城，一个为一个人杀一村。一个用情，一个用义。</strong></p>
+<p>而李不易必须从头到尾不变。<strong>书名真正的决战，不是打袁铁山，是打自己的兄弟。</strong></p>
+<hr />
+<h2>八、主题</h2>
+<p><strong>所有修行都是透支，透支的是别人的命。</strong></p>
+<ul>
+<li>城市建在坟上，繁华是气的利息。</li>
+<li>情义是最贵的功法，也最容易走火入魔。</li>
+<li>一个人能一直不变，是因为有人在替他变。</li>
+</ul>
+<p>终局落在李不易那句：<strong>"我不要你们这样救我。"</strong></p>
+<hr />
+<h2>九、伏笔总账</h2>
+<table>
+<thead>
+<tr>
+<th>埋</th>
+<th>是什么</th>
+<th>收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一章</td>
+<td>木剑日断，想要铁剑；父亲刻剑时不看他眼睛</td>
+<td>卷四：铁剑是插进自己气海的封印</td>
+</tr>
+<tr>
+<td>一章</td>
+<td>父亲从不问境界，只问"吃了没"</td>
+<td>卷二：父亲是上一代守门人</td>
+</tr>
+<tr>
+<td>二章</td>
+<td>醉汉那句"我没醉"</td>
+<td>卷三：他是名单上的第 41 号</td>
+</tr>
+<tr>
+<td>三章</td>
+<td>被改掉的字段名"气脉稳定度"</td>
+<td>卷三：算法唯一的破绽，也是证据</td>
+</tr>
+<tr>
+<td>三章</td>
+<td>零点零三分，一批人从不回复</td>
+<td>卷一末：那批人已经不在人世了</td>
+</tr>
+<tr>
+<td>五章</td>
+<td>秦家名片泡在血水里</td>
+<td>卷二：秦家是买家</td>
+</tr>
+<tr>
+<td>六章</td>
+<td>袁铁山眼里那一丝"松了口气"</td>
+<td>卷三：封门人</td>
+</tr>
+<tr>
+<td>七章</td>
+<td>刘断江跪下给师父打电话，第一次哭</td>
+<td>卷三：他哭的不是李不易，是自己又要失去</td>
+</tr>
+<tr>
+<td>八章</td>
+<td>白狗踩蛇不叫</td>
+<td>卷二：它认核不认人</td>
+</tr>
+<tr>
+<td>九章</td>
+<td>朝小刀身上"淡有淡无的王气"</td>
+<td>卷二：血脉；卷三：自愿</td>
+</tr>
+<tr>
+<td>十章</td>
+<td>阴兵认印不认人</td>
+<td>卷三：帅印反噬</td>
+</tr>
+<tr>
+<td>全卷</td>
+<td>回南家园站牌</td>
+<td>终章：站牌被拆，"南"没了</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>十、写作纪律</h2>
+<ol>
+<li><strong>每章 3000 字，一次兑现，一个钩子</strong>。兑现可以是打赢、破局、拿到信息、反将一军；不能是"想通了什么"。</li>
+<li><strong>每 5 章一次大打或大反转</strong>。</li>
+<li><strong>伏笔不许单独出行</strong>——每条伏笔必须挂在一个动作或一场冲突的后面。</li>
+<li><strong>信息差三档</strong>：读者知道一点点，主角知道一点点，反派全知道。读者的优越感就是追读力。</li>
+<li><strong>李不易的武力值只在卷一前半和卷二有效</strong>，之后靠脑子和人。凡让他突然变强的方案，一律砍掉。</li>
+</ol>
+</article>
+<nav class="pager"><a href="index.html">← 返回目录</a><span class="off"></span></nav>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>
